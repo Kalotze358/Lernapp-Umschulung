@@ -1,0 +1,137 @@
+/* Word-Übungen verwenden die Formularfarben der übrigen Lernmodule.
+   Die Dokumentflächen zeigen in beiden Ansichten die Farben des Ausdrucks. */
+.word-uebung { overflow-wrap: anywhere; }
+.word-uebung h4 { margin: 20px 0 8px; font-size: 1.08rem; }
+.word-uebung :is(button,input,textarea,select) { scroll-margin-block: 18px; }
+.word-uebung [aria-invalid="true"] { border-color: var(--betrieb-fehler); }
+.word-felder, .word-spalten {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px 16px;
+    align-items: end;
+    margin: 14px 0;
+}
+.word-felder select, #wt-bildtitel { margin-top: 5px; }
+#wt-bildtitel { margin-bottom: 12px; }
+#modul-bereich .word-uebung textarea { margin-top: 5px; }
+.word-uebung .word-reiter { margin: 20px 0 10px; }
+.word-reiter button { flex: 1 1 0; }
+.word-reiter button[aria-pressed="true"] {
+    border-color: var(--akzent);
+    background: var(--aktiv);
+    box-shadow: inset 0 -3px var(--akzent);
+}
+.word-nav { margin: 20px 0 14px; padding-top: 14px; border-top: 1px solid var(--linie); }
+.word-nav button { flex: 1 1 auto; }
+#wd-fehlt { margin: 6px 0; }
+#wd-fehlt:empty, #wt-legende:empty { display: none; }
+.word-uebung fieldset { border-radius: 10px; border: 1px solid var(--linie); padding: 8px 14px; margin: 0; min-width: 0; }
+.word-uebung legend { color: var(--akzent); padding-inline: 5px; font-weight: 650; }
+.word-uebung .word-spalten { margin: 0; gap: 0 14px; grid-template-columns: repeat(3,minmax(0,1fr)); }
+.word-uebung .word-haken { display: flex; align-items: center; gap: 10px; font-weight: 500; min-height: 44px; cursor: pointer; }
+.word-haken input { width: 20px; height: 20px; min-height: 20px; margin: 0; flex: none; accent-color: var(--akzent); }
+#wt-masse { margin-top: 0; }
+#wt-zur-skizze { margin: 0 0 14px; }
+#wt-status ul { margin: 6px 0 0; padding-left: 1.25rem; }
+#wt-textansicht { padding: 18px; border: 1px solid #879fb5; border-radius: 8px; }
+#wt-textansicht p:last-child { margin-bottom: 0; }
+#wt-abbildung:focus-visible { outline: 3px solid #125ba6; outline-offset: 4px; }
+.word-seite {
+    padding: clamp(16px,4cqw,34px);
+    border: 1px solid #cdd9e5;
+    background: white;
+    color: #1b3146;
+    border-radius: 5px;
+    box-shadow: 0 3px 10px #12385f0d;
+    font-family: "Segoe UI", Arial, sans-serif;
+    overflow-wrap: anywhere;
+}
+.word-kopf {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 12px;
+    font-size: .91rem;
+    color: #37546d;
+    border-bottom: 2px solid #116b72;
+    padding-bottom: 8px;
+}
+.word-kopf b { text-transform: uppercase; letter-spacing: .09em; color: #0c6065; }
+.word-titel { font-size: 1.4rem; line-height: 1.25; font-weight: 700; margin: 14px 0 20px; }
+.word-titel span { white-space: nowrap; }
+.wd-absatz { margin-top: 0; break-inside: avoid; }
+.wd-absatz p { white-space: pre-line; margin: 0; }
+#wd-inhalt .wd-absatz :is(.wd-h1,.wd-h2,.wd-fett) { margin: 0 0 4pt; font-weight: 700; line-height: 1.3; }
+#wd-inhalt .wd-absatz .wd-h1 { font-size: 1.18rem; color: #174e87; padding-bottom: 3px; border-bottom: 1px solid #abc8e2; }
+#wd-inhalt[data-stil="kompakt"] .wd-absatz .wd-h1 { color: #18212b; font-size: 1.05rem; padding: 0; border: 0; }
+#wd-inhalt .wd-absatz .wd-fett { font-size: 1.18rem; color: #18212b; }
+#wd-inhalt .wd-absatz .wd-h2 { font-size: 1.03rem; color: #315a81; }
+#wd-inhalt[data-abstand="6"] .wd-absatz { margin-bottom: 6pt; }
+#wd-inhalt[data-abstand="12"] .wd-absatz { margin-bottom: 12pt; }
+.wd-marken { display: block; white-space: pre; color: #57728d; line-height: 1.15; }
+.word-leer { font-style: italic; color: #596e84; }
+#wt-vorschau table {
+    table-layout: fixed;
+    border-collapse: collapse;
+    width: 100%;
+    font-size: .94rem;
+    font-variant-numeric: tabular-nums;
+    text-align: left;
+}
+#wt-vorschau tr { break-inside: avoid; }
+#wt-vorschau :is(th,td) { border-bottom: 1px solid #c8d6e1; padding: 9px 7px; }
+#wt-vorschau th { color: #133e63; background: #e4eff8; border-block: 1px solid #85a6bf; }
+#wt-vorschau tbody tr:nth-child(even) { background: #f5f8fc; }
+#wt-abbildung { margin: 24px auto 0; max-width: 100%; break-inside: avoid; }
+#wt-skizze { display: block; width: 100%; height: auto; }
+#wt-legende { margin-top: 7px; line-height: 1.4; font-size: .95rem; color: #284b61; }
+@media screen {
+    #wt-abbildung[data-text="true"] :is(svg,figcaption) { display: none; }
+    #wt-vorschau [data-sichtbar="false"] { display: none; }
+    .wd-absatz[data-aktiv="true"] { border-left: 4px solid #147d81; padding-left: 6px; margin-left: -10px; }
+    @container (max-width: 625px) {
+        .word-uebung .word-spalten { grid-template-columns: repeat(2,minmax(0,1fr)); }
+        #wt-vorschau table, #wt-vorschau tbody { display: block; }
+        #wt-vorschau thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+        #wt-vorschau tbody tr { display: grid; padding: 8px; border-top: 1px solid #c8d6e1; }
+        #wt-vorschau tbody td { border: 0; padding: 2px 0; }
+        #wt-vorschau td[data-spalte] { display: grid; grid-template-columns: minmax(0,44%) minmax(0,1fr); gap: 8px; }
+        #wt-vorschau td[data-spalte]::before { content: attr(data-spalte); color: #194f75; font-weight: 600; }
+    }
+    @container (max-width: 530px) {
+        .word-felder { grid-template-columns: 1fr; }
+        .word-uebung .word-reiter button { flex: 1 1 6rem; padding-inline: 8px; }
+    }
+    @container (max-width: 380px) {
+        .word-uebung .word-spalten { grid-template-columns: 1fr; }
+        .word-titel { font-size: 1.18rem; }
+        #wt-vorschau td[data-spalte] { grid-template-columns: 1fr; gap: 0; }
+    }
+}
+/* Nur beim Druck aus einer der beiden Übungen wird der Rest der Oberfläche ausgeblendet. */
+@page wordBlatt { size: A4 portrait; margin: 20mm; }
+@media print {
+    body:has(#modul-bereich.aktiv .word-uebung:not([hidden]) .word-druck) {
+        background: white;
+        color-scheme: light;
+        page: wordBlatt;
+    }
+    body:has(#modul-bereich.aktiv .word-uebung:not([hidden]) .word-druck) :is(.app-layout,main,#modul-bereich,#modul-bereich > article,.word-uebung:not([hidden])) {
+        display: block;
+        margin: 0;
+        padding: 0;
+        background: white;
+        width: 100%;
+        max-width: none;
+        min-height: 0;
+        border: 0;
+        container-type: normal;
+    }
+    body:has(#modul-bereich.aktiv .word-uebung:not([hidden]) .word-druck) :is(.app-layout,main,#modul-bereich,#modul-bereich > article,.word-uebung) > :not(:has(.word-druck)):not(.word-druck) { display: none !important; }
+    .word-seite { padding: 0; border: 0; box-shadow: none; font-size: 11pt; }
+    .word-seite + .word-seite { break-before: page; }
+    .word-leer, #wt-textansicht { display: none; }
+    .wd-marken { visibility: hidden; }
+    #wt-vorschau table { font-size: 10.5pt; }
+    #wt-vorschau :is(th,td) { padding: 3mm 1.6mm; }
+}

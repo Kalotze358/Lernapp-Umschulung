@@ -1,0 +1,144 @@
+/* Seitenmodell, Einzelausgabe und gemeinsames Übergabeblatt */
+#lb-status, #oa-status { white-space: pre-line; }
+#lb-gliederung input, #oa-aufgabe label input, #oa-aufgabe label + input, #sb-raum { margin-top: 5px; }
+#lb-seiten {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(min(84px,100%),1fr));
+    gap: 7px;
+    margin-top: 16px;
+}
+#lb-seiten button {
+    display: grid;
+    grid-template-rows: 52px auto auto;
+    place-items: center;
+    align-content: start;
+    gap: 4px;
+    padding: 9px 3px;
+    cursor: pointer;
+    background: var(--flaeche);
+    color: var(--text);
+    border-radius: 9px;
+    border: 1px solid var(--linie);
+    font-size: .9rem;
+}
+#lb-seiten button:hover, #lb-seiten button[aria-pressed="true"] { border-color: var(--akzent); background: var(--aktiv); }
+#lb-seiten span {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 48px;
+    color: var(--akzent);
+    border: 2px solid currentColor;
+    border-radius: 3px;
+    font-weight: 700;
+}
+#lb-seiten [data-quer="true"] span { width: 48px; height: 34px; color: var(--betrieb-ok); }
+#lb-seiten small { font-size: .85rem; color: var(--leise); }
+#lb-seitendetail { margin: 10px 0 16px; padding: 10px 14px; background: var(--aktiv); border-radius: 8px; }
+#lb-inhalt button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    font-size: 1rem;
+    cursor: pointer;
+    text-align: left;
+    border: 0;
+    border-bottom: 1px dotted #9aafc0;
+    padding: 8px;
+    min-height: 42px;
+    font-weight: 650;
+    background: white;
+    color: #174e87;
+    overflow-wrap: anywhere;
+}
+#lb-inhalt button[data-ebene="2"] { padding-left: 26px; font-weight: 400; }
+#lb-inhalt button:hover { background: #e4eff8; }
+#lb-inhalt span { white-space: nowrap; flex: none; }
+#lb-auszug { padding: 12px; margin-top: 18px; border-left: 3px solid #116b72; background: #f3f8fc; }
+#lb-verweistext { margin: 5px 0 0; }
+#lb-verweistext[data-fehler="true"] { color: #943704; }
+#lb-index-info { color: var(--betrieb-ok); }
+#lb-index-info[data-fehler="true"] { color: var(--betrieb-fehler); }
+#sb-formular { border-block: 1px solid var(--linie); }
+#sb-formular[open] { padding-bottom: 14px; }
+#sb-quelle, #sb-daten {
+    display: grid;
+    grid-template-columns: minmax(0,35%) minmax(0,1fr);
+    gap: 8px 18px;
+    padding: 14px;
+    border-radius: 8px;
+}
+#sb-quelle { background: var(--flaeche); border: 1px solid var(--linie); }
+#sb-quelle dt { color: var(--leise); }
+#sb-quelle dd, #sb-daten dd { margin: 0; font-weight: 600; }
+#sb-daten { background: #f3f8fc; border: 1px solid #cedeeb; }
+#sb-name { font-weight: 650; }
+#sb-gruss { margin-bottom: 0; }
+#sb-gruss + p { margin-top: 3px; }
+.sb-unterschrift { display: grid; grid-template-columns: 1fr 2fr; gap: 22px; margin: 60px 0 12px; }
+.sb-unterschrift span { border-top: 1px solid #42637c; padding-top: 4px; font-size: .94rem; }
+#sb-druckhinweis, #oa-druckhinweis { display: none; }
+#sb-print:disabled, #oa-print:disabled { opacity: .65; cursor: default; }
+#oa-aufgabe { overflow-wrap: anywhere; }
+#oa-aufgabe h3:not(:first-child) { margin-top: 24px; }
+#oa-aufgabe [aria-invalid="true"] { border-color: var(--betrieb-fehler); }
+#oa-aufgabe :is(input,textarea):read-only { color: var(--leise); background: var(--weich); }
+#oa-preise { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+#oa-texte textarea { margin-top: 5px; }
+#oa-blatt { font-variant-numeric: tabular-nums; }
+#oa-tabelle table { border-collapse: collapse; width: 100%; text-align: left; font-size: .95rem; }
+#oa-tabelle th { background: #e4eff8; color: #133e63; }
+#oa-tabelle :is(td,th) { padding: 8px; border-bottom: 1px solid #c8d6e1; }
+#oa-tabelle :is(td,th):where(:nth-child(3),:nth-child(4)) { text-align: right; }
+#oa-tabelle td span { display: block; font-size: .9rem; }
+.oa-summe { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 10px 8px; border-bottom: 2px solid #116b72; color: #114f54; }
+#oa-abschnitte h4 { color: #174e87; margin: 15px 0 3px; font-size: 1.08rem; break-after: avoid; }
+#oa-abschnitte p { margin: 0; }
+@media screen {
+    @container (max-width: 625px) {
+        #oa-tabelle table, #oa-tabelle tbody { display: block; }
+        #oa-tabelle thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+        #oa-tabelle tbody tr { display: grid; border-top: 1px solid #abc8e2; padding: 8px 0; }
+        #oa-tabelle table tbody tr td { display: grid; grid-template-columns: minmax(90px,40%) minmax(0,1fr); gap: 3px 6px; border: 0; padding: 3px; text-align: left; }
+        #oa-tabelle td::before { content: attr(data-spalte); font-weight: 600; color: #194f75; }
+        #oa-tabelle td span { grid-column: 2; }
+    }
+    @container (max-width: 530px) {
+        #oa-preise, #oa-aufgabe .word-felder { grid-template-columns: 1fr; }
+        #sb-quelle, #sb-daten { grid-template-columns: 1fr; gap: 0; }
+        #sb-quelle dd, #sb-daten dd { margin-bottom: 6px; }
+    }
+    @container (max-width: 242px) {
+        #oa-tabelle table tbody tr td { grid-template-columns: 1fr; gap: 1px; }
+        #oa-tabelle td span { grid-column: 1; }
+    }
+    @container (max-width: 330px) {
+        .sb-unterschrift { grid-template-columns: 1fr; gap: 44px; }
+    }
+}
+@media print {
+    /* Die geöffnete Kapitelaufgabe liegt in der Lernpfadübersicht. */
+    body:has(#lernweg-bereich.aktiv #office-abschluss[open]:not([hidden])) {
+        page: wordBlatt;
+        background: white;
+        color-scheme: light;
+    }
+    body:has(#lernweg-bereich.aktiv #office-abschluss[open]:not([hidden])) :is(.app-layout,main,#lernweg-bereich,#office-abschluss,#oa-aufgabe) {
+        display: block;
+        margin: 0;
+        padding: 0;
+        background: white;
+        width: 100%;
+        max-width: none;
+        min-height: 0;
+        border: 0;
+        container-type: normal;
+    }
+    body:has(#lernweg-bereich.aktiv #office-abschluss[open]:not([hidden])) :is(.app-layout,main,#lernweg-bereich,#office-abschluss,#oa-aufgabe) > :not(:has(#oa-druck)):not(#oa-druck) { display: none !important; }
+    #sb-druck[data-bereit="false"] #sb-brief, #oa-druck[data-bereit="false"] #oa-blatt { display: none; }
+    #sb-druck[data-bereit="false"] #sb-druckhinweis, #oa-druck[data-bereit="false"] #oa-druckhinweis { display: block; color: #192f46; }
+    #oa-tabelle table { font-size: 10pt; }
+    #oa-abschnitte p { line-height: 1.35; }
+}

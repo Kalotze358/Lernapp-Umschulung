@@ -1,0 +1,343 @@
+/* Lernpfad und Modulansicht verwenden die Farbvariablen der Hauptnavigation. */
+#start-lernweg, #weg-liste button {
+    display: flex;
+    width: 100%;
+    gap: 16px;
+    align-items: center;
+    background: var(--flaeche);
+    color: var(--text);
+    text-align: left;
+    border: 1px solid var(--linie);
+    border-radius: 14px;
+    padding: 18px 20px;
+}
+#start-lernweg {
+    margin: -14px 0 30px;
+    color: var(--akzent);
+}
+#start-lernweg > span { flex: 1; }
+#start-lernweg strong { display: block; font-size: 1.05rem; color: var(--text); }
+#start-lernweg .symbol:first-child {
+    width: 42px;
+    height: 42px;
+    padding: 10px;
+    background: var(--aktiv);
+    border-radius: 12px;
+}
+#start-lernweg-stand, .weg-inhalt span, .weg-notiz {
+    font-size: .93rem;
+    color: var(--leise);
+}
+#start-lernweg:hover, #weg-liste button:hover {
+    background: var(--weich);
+    border-color: var(--akzent);
+}
+#start-lernweg progress, .weg-bilanz progress {
+    display: block;
+    appearance: none;
+    border: 0;
+    border-radius: 8px;
+    width: 25%;
+    height: 8px;
+    background: var(--linie);
+    overflow: hidden;
+    --fuellung: #087762;
+}
+#start-lernweg progress::-webkit-progress-bar, .weg-bilanz progress::-webkit-progress-bar { background: transparent; }
+#start-lernweg progress::-webkit-progress-value, .weg-bilanz progress::-webkit-progress-value { background: var(--fuellung); }
+#start-lernweg progress::-moz-progress-bar, .weg-bilanz progress::-moz-progress-bar { background: var(--fuellung); }
+.weg-rubrik {
+    color: var(--akzent);
+    font-size: .81rem;
+    font-weight: 650;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+}
+.weg-bilanz {
+    padding: clamp(16px, 3vw, 26px);
+    border-radius: 14px;
+    background: #123f66;
+    color: #fff;
+    margin: 22px 0 28px;
+}
+.weg-bilanz > div:first-child, #modul-weiter {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px 12px;
+}
+#weg-wiederholen { font-size: .91rem; color: #cfebff; }
+.weg-bilanz progress {
+    width: 100%;
+    margin: 14px 0 20px;
+    --fuellung: #91efd4;
+    background: #466d8f;
+}
+#weg-tipp button, .weg-links button, #modul-rueckweg, #praxis-rechnung button, .weg-primaer {
+    font-weight: 600;
+    font-size: .96rem;
+    padding: 10px 15px;
+    min-height: 44px;
+    background: var(--weich);
+    color: var(--akzent);
+    border: 1px solid var(--linie);
+    border-radius: 9px;
+}
+#weg-tipp { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+#weg-tipp button { color: #103955; background: #91efd4; border: 0; }
+#weg-tipp button:hover { background: #b6f9e6; }
+#weg-tipp button:focus-visible { outline-color: #fff; }
+#weg-direkt { margin-bottom: 16px; }
+#weg-direkt button[aria-expanded="true"] { border-color: var(--akzent); background: var(--aktiv); }
+.weg-auswahl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(min(290px,100%),1fr));
+    gap: 8px;
+    padding: 12px;
+    background: var(--weich);
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+.weg-auswahl button {
+    display: grid;
+    align-content: start;
+    gap: 3px;
+    padding: 10px 14px;
+    border-radius: 9px;
+    border: 1px solid var(--linie);
+    background: var(--flaeche);
+    color: var(--text);
+    text-align: left;
+    font-weight: 600;
+    font-size: .98rem;
+    overflow-wrap: anywhere;
+}
+.weg-auswahl button:hover { border-color: var(--akzent); }
+.weg-auswahl span { color: var(--leise); font-size: .88rem; font-weight: 400; }
+.weg-auswahl p { margin: 0; }
+#modul-navigation { gap: 0 20px; }
+#modul-navigation button { overflow-wrap: anywhere; min-height: 44px; }
+#weg-kapitelwahl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+}
+#weg-kapitelwahl button {
+    display: grid;
+    text-align: left;
+    border: 1px solid var(--linie);
+    border-radius: 12px;
+    background: var(--weich);
+    color: var(--text);
+    gap: 4px;
+    padding: 14px;
+}
+#weg-kapitelwahl span { color: var(--leise); font-size: .88rem; }
+#weg-kapitelwahl button:hover { border-color: var(--akzent); }
+#weg-kapitelwahl button[aria-pressed="true"] {
+    color: var(--akzent);
+    background: var(--aktiv);
+    border-color: var(--akzent);
+    box-shadow: inset 0 -3px var(--akzent);
+}
+#stand-sicherung, .weg-fall { border-top: 1px solid var(--linie); }
+.weg-fall:not(:has(+ .weg-fall)) { border-bottom: 1px solid var(--linie); margin-bottom: 24px; }
+#stand-sicherung summary, .weg-fall summary { color: var(--akzent); font-weight: 600; padding: 11px 0; }
+#stand-sicherung[open], .weg-fall[open] { padding-bottom: 16px; }
+#stand-sicherung label { display: block; margin: 14px 0 6px; font-weight: 600; }
+#stand-datei { width: 100%; color: var(--text); font-size: .95rem; }
+#stand-datei::file-selector-button {
+    background: var(--weich);
+    color: var(--akzent);
+    border: 1px solid var(--linie);
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+#stand-liste {
+    list-style: none;
+    max-height: 340px;
+    overflow-y: auto;
+    margin: 12px 0;
+    padding: 0;
+}
+#stand-liste li { padding: 12px; background: var(--weich); margin-bottom: 6px; border-radius: 10px; }
+#stand-liste span { color: var(--akzent); font-weight: 600; }
+#stand-meldung:empty { display: none; }
+#stand-import:disabled { opacity: .6; cursor: not-allowed; }
+#stand-import:enabled, #stand-export { background: var(--akzent); color: var(--flaeche); }
+#weg-kapitel { margin: 12px 0; }
+#weg-kapitel + .weg-bilanz { margin-top: 14px; }
+#lernweg-bereich h2 { margin-bottom: 6px; }
+#lernweg-bereich h2 + p { color: var(--leise); margin: 0; }
+#weg-liste { margin: 18px 0; padding: 0; list-style: none; }
+#weg-liste li + li { margin-top: 12px; }
+#weg-liste button { align-items: flex-start; }
+.weg-inhalt { flex: 1; display: grid; gap: 4px; }
+.weg-inhalt strong { font-size: 1.12rem; }
+.weg-inhalt span:last-child { color: var(--text); margin-top: 3px; }
+.weg-nr {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-weight: 650;
+    background: var(--aktiv);
+    color: var(--akzent);
+}
+.weg-status {
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: .86rem;
+    font-weight: 600;
+    color: var(--leise);
+    background: var(--weich);
+}
+[data-status="Begonnen"] .weg-status { color: var(--akzent); background: var(--aktiv); }
+[data-status="Verstanden"] :is(.weg-nr,.weg-status) { background: #daf6ee; color: #056451; }
+[data-status="Wiederholen"] .weg-status, [data-status="Neue Version"] .weg-status,
+.weg-warnung { background: #fff0cf; color: #774302; }
+.weg-warnung { padding: 10px 14px; border-radius: 8px; }
+.weg-notiz:last-child { margin-bottom: 0; }
+
+#modul-rueckweg {
+    position: sticky;
+    top: 6px;
+    z-index: 3;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 6px #001c3a1c;
+}
+main:has(#modul-rueckweg:not([hidden])) :is(h1,h2,h3,summary,.referenz-eintrag,.subnetz-rechner,#lernfelder-liste,button:not(#modul-rueckweg)) {
+    scroll-margin-top: 72px;
+}
+#modul-bereich { scroll-margin-block-start: 1.2rem; }
+#modul-bereich .weg-link {
+    display: block;
+    color: var(--akzent);
+    background: none;
+    font-weight: 600;
+    font-size: .95rem;
+    text-align: left;
+    padding: 8px 0;
+    border: 0;
+    min-height: 42px;
+}
+#modul-bereich .weg-link:hover { text-decoration: underline; }
+#modul-info { margin-top: 16px; }
+#modul-ziel { font-size: 1.1rem; margin-bottom: 4px; }
+#modul-recht { margin: 0 0 16px; }
+#recht-links { padding-left: 1.3em; }
+#recht-links a { display: inline-block; padding: 6px 0; color: var(--akzent); text-underline-offset: .2em; }
+#modul-bereich summary {
+    color: var(--akzent);
+    font-weight: 600;
+    padding: 10px 0;
+}
+#modul-bereich details p, #modul-bereich details strong { display: block; margin: 4px 0 12px; white-space: pre-line; }
+#modul-vorwissen { border-block: 1px solid var(--linie); margin: 10px 0 20px; }
+#modul-vorwissen[open] { padding-bottom: 14px; }
+.weg-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.weg-links:empty, #praxis-rechnung:empty { display: none; }
+#modul-themen { margin-top: 12px; }
+#modul-bereich article { padding: 24px 0; border-top: 1px solid var(--linie); }
+#modul-bereich h2 { margin: 0 0 12px; }
+#modul-bereich article.weg-karte, #modul-bereich article.weg-bewertung {
+    padding: clamp(16px, 2.5vw, 24px);
+    margin: 22px 0 18px;
+    border: 1px solid var(--linie);
+    border-radius: 14px;
+    background: var(--weich);
+}
+#modul-bereich article.weg-karte { background: var(--aktiv); border: 0; }
+#modul-bereich .weg-karte summary { padding-bottom: 4px; }
+#modul-bereich textarea, .weg-fall textarea, #service-protokoll, #betrieb-text {
+    display: block;
+    width: 100%;
+    margin: 14px 0 6px;
+    resize: vertical;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--flaeche);
+    border: 1px solid var(--leise);
+    border-radius: 10px;
+    padding: 12px;
+}
+#praxis-rechnung { margin-bottom: 20px; }
+#praxis-werkzeug { margin-top: 14px; }
+#modul-bereich article.weg-bewertung { margin-top: 0; }
+.weg-bewertung h3 { margin: 20px 0 4px; }
+#modul-status { margin-top: 6px; }
+#modul-hinweise details { border-top: 1px solid var(--linie); }
+#modul-hinweise:not(:empty) { margin-bottom: 14px; }
+.weg-erklaerung {
+    display: block;
+    margin-top: 12px;
+    border-left: 3px solid var(--akzent);
+    padding: 8px 14px;
+    background: var(--weich);
+    color: var(--text);
+    font-weight: normal;
+}
+#modul-rueckweg:not([hidden]) ~ #quiz-bereich button {
+    background: var(--weich);
+    color: var(--text);
+    border: 1px solid var(--linie);
+    border-radius: 9px;
+}
+#modul-rueckweg:not([hidden]) ~ #quiz-bereich button:is(.ausgewaehlt,:hover:enabled) {
+    border-color: var(--akzent);
+    background: var(--aktiv);
+    color: var(--akzent);
+}
+#modul-rueckweg:not([hidden]) ~ #quiz-bereich :is(#naechste-frage,#antwort-pruefen):disabled {
+    cursor: not-allowed;
+    opacity: .65;
+}
+.weg-primaer, #modul-verstanden {
+    color: var(--flaeche);
+    background: var(--akzent);
+    border-color: var(--akzent);
+}
+.weg-primaer:hover, #modul-verstanden:hover:enabled { filter: brightness(1.13); }
+.weg-links button:hover:enabled, #modul-rueckweg:hover, #praxis-rechnung button:hover { border-color: var(--akzent); }
+@media (min-width: 1200px) {
+    #weg-kapitelwahl button:last-child:nth-child(3n+1) {
+        grid-column: 1/-1;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+    }
+}
+@media (min-width: 701px) and (max-width: 1199px) {
+    #weg-kapitelwahl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #weg-kapitelwahl button:last-child:nth-child(odd) { grid-column: 1/-1; }
+}
+@media (max-width: 700px) {
+    #weg-kapitelwahl { grid-template-columns: 1fr; gap: 6px; }
+    #weg-kapitelwahl button {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px;
+        gap: 4px 12px;
+    }
+    #weg-kapitelwahl button[aria-pressed="true"] { box-shadow: inset 3px 0 var(--akzent); }
+    #start-lernweg { margin-top: -12px; padding: 14px; gap: 12px; }
+    #start-lernweg progress { display: none; }
+    #weg-liste button {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 8px 12px;
+        padding: 14px;
+    }
+    .weg-nr { width: 28px; height: 28px; }
+    .weg-status { grid-column: 2; justify-self: start; }
+    .weg-inhalt strong { font-size: 1.04rem; }
+    #modul-weiter { flex-direction: column-reverse; align-items: start; }
+    #modul-rueckweg { font-size: .86rem; padding: 8px 10px; }
+}

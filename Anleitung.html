@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FiSi-Lernapp · Start und Sicherung</title>
+    <style>
+        :root { color-scheme: light; --rand:#d6e1ea; --blau:#133c61; --gruen:#086859; }
+        * { box-sizing:border-box; }
+        body { margin:0; color:#1e3851; background:#edf3f8; font:1rem/1.53 "Segoe UI",Arial,sans-serif; }
+        main { width:min(880px,100%); margin:0 auto; padding:clamp(12px,4vw,36px); }
+        header, article { background:white; border-radius:18px; padding:clamp(18px,4vw,32px); }
+        header { color:white; background:linear-gradient(115deg,#112e50,#164966); }
+        .marke, .zeile { display:flex; flex-wrap:wrap; gap:10px 24px; align-items:center; justify-content:space-between; }
+        .marke { font-size:.9rem; font-weight:650; color:#a0f4db; }
+        .marke span:first-child { display:flex; gap:10px; align-items:center; }
+        svg { width:27px; height:27px; }
+        h1,h2,h3 { line-height:1.2; text-wrap:balance; }
+        h1 { margin:14px 0 6px; font-size:clamp(1.7rem,5vw,2.4rem); letter-spacing:-.03em; }
+        p { margin:6px 0; }
+        header p { color:#e4f1fb; }
+        .start { display:inline-flex; align-items:center; gap:12px; padding:11px 18px; margin-top:10px; border-radius:9px; font-weight:700; color:#123755; background:#96f0d7; text-decoration:none; }
+        .start:hover { background:#bcffe9; }
+        a:focus-visible { outline:3px solid white; outline-offset:4px; }
+        article { border:1px solid var(--rand); margin-top:16px; }
+        section { position:relative; padding-left:48px; }
+        section+section { margin-top:22px; padding-top:21px; border-top:1px solid var(--rand); }
+        h2 { font-size:1.22rem; color:var(--blau); margin:0 0 10px; }
+        h2 span { position:absolute; left:0; width:33px; height:33px; background:#e2eefb; color:#15599d; font-size:.92rem; display:grid; place-items:center; border-radius:10px; }
+        h3 { margin:0 0 6px; font-size:1rem; color:var(--gruen); }
+        ol { margin:0; padding-left:1.25rem; }
+        li+li { margin-top:5px; }
+        li::marker { font-weight:650; color:#15599d; }
+        aside { margin-top:18px; background:#e9f8f3; border-left:4px solid var(--gruen); border-radius:8px; padding:14px 17px; }
+        aside p { margin-bottom:0; }
+        footer { padding:15px 4px; font-size:.91rem; color:#455f76; }
+        code { font-size:.95em; color:#114e88; font-weight:600; overflow-wrap:anywhere; }
+        @media (max-width:520px) {
+            section { padding-left:0; }
+            h2 { display:flex; align-items:center; gap:10px; }
+            h2 span { position:static; flex-shrink:0; }
+        }
+        @page { size:A4; margin:15mm; }
+        @media print {
+            body, header, article, aside { background:white; color:#172f46; font-size:10.4pt; line-height:1.32; }
+            main { padding:0; width:100%; }
+            header, article { padding:0; border:0; }
+            .marke,header p { color:var(--blau); }
+            .start { display:none; }
+            h1 { font-size:22pt; }
+            h2 { font-size:14pt; }
+            section+section { padding-top:12px; margin-top:12px; }
+            section, aside { break-inside:avoid; }
+            aside { padding:8px 12px; margin-top:10px; }
+            footer { font-size:9.5pt; padding:8px 0; }
+        }
+    </style>
+</head>
+<body>
+<main>
+    <header>
+        <div class="marke">
+            <span><svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M10 2h8v7h-8zM2 19h8v7H2zM18 19h8v7h-8zM14 9v5M6 19v-5h16v5"/></svg>FiSi-Lernapp</span>
+            <span>Testversion · 1.0.0-beta.1</span>
+        </div>
+        <div class="zeile">
+            <div><h1>Start und Sicherung</h1><p>Du brauchst nur einen Browser.</p></div>
+            <a class="start" href="index.html">Lernapp öffnen <span aria-hidden="true">→</span></a>
+        </div>
+    </header>
+    <article>
+        <section>
+            <h2><span>01</span> Die Beta ausprobieren</h2>
+            <p><strong>Link erhalten?</strong> Öffne ihn direkt im Browser. Bei Aufrufen über GitHub Pages protokolliert GitHub die IP-Adresse. Die Lernapp speichert deinen Lernstand im Browser. Du brauchst kein Konto.</p>
+            <p><strong>ZIP erhalten?</strong> Entpacke alle Dateien zusammen in einen neuen Ordner und öffne dort <code>index.html</code> in Chrome. Diese Kopie läuft auch offline.</p>
+            <p><strong>609 überarbeitete Fragen.</strong> Probiere <strong>Quiz → Schnellquiz → Nur Fehler üben</strong> oder wähle ein Modul im Lernpfad. Die Fehlerrunde erscheint nach mindestens einer falschen oder unvollständigen Antwort.</p>
+        </section>
+        <section>
+            <h2><span>02</span> Den bisherigen Lernstand sichern</h2>
+            <ol>
+                <li>Öffne die bisherige App am gewohnten Ort und im bisherigen Browserprofil. Wähle <strong>Dein Lernpfad → Lernstand sichern und wiederherstellen</strong>.</li>
+                <li>Klicke auf <strong>Gesamten Lernstand sichern</strong>. Bewahre die Datei <code>FiSi-Lernstand-…json</code> privat und außerhalb des App-Ordners auf.</li>
+                <li>Wähle die Datei dort zur Vorschau aus. Bei unverändertem Stand steht bei den Einträgen <strong>Identisch</strong>. Schließe die Vorschau mit <strong>Abbrechen</strong>.</li>
+            </ol>
+            <p>Die Sicherung enthält Modulstände und AP1-Bewertungen. Kopiere wichtige Freitexte und Ticketnotizen separat vor dem Schließen oder Neuladen.</p>
+        </section>
+        <section>
+            <h2><span>03</span> In der Testversion weiterlernen</h2>
+            <ol>
+                <li>Prüfe in der neuen App die Kennzeichnung <strong>Testversion · 1.0.0-beta.1</strong>. Wenn du dort schon geübt hast, sichere auch diesen Stand zuerst.</li>
+                <li>Öffne im Lernpfad dieselbe Sicherungsfunktion. Wähle die JSON-Datei unter <strong>Datei zur Vorschau auswählen</strong>. Vergleiche die lokalen Werte mit denen der Datei.</li>
+                <li>Fehlende Einträge werden ergänzt. Bei Konflikten bleibt zunächst der lokale Wert. Das Häkchen für Dateiwerte gilt für <strong>alle</strong> angezeigten Konflikte.</li>
+                <li>Wähle <strong>Änderungen übernehmen</strong>. Lade die App neu und prüfe Modulzähler, <strong>Wiederholen</strong> und AP1-Stand. Offene Fragen zeigen jetzt die neuen Aufgaben. Bei identischen Daten bleibt die Schaltfläche deaktiviert.</li>
+            </ol>
+            <p><strong>Nur eine ältere AP1-Datei?</strong> Öffne <strong>Prüfungsvorbereitung → AP1-Fortschritt sichern und wiederherstellen</strong>. Prüfe die Vorschau vor der Übernahme.</p>
+        </section>
+        <aside>
+            <h3>Fehler entdeckt oder eine Frage unklar?</h3>
+            <p>Wähle <strong>Feedback geben</strong> auf der Startseite oder unten in der betroffenen Ansicht. Beschreibe das Problem, kopiere den Text und teile ihn selbst im Klassenchat. Version, Bereich und gegebenenfalls die Fragenummer stehen schon dabei. Bitte keine persönlichen Daten oder Sicherungen teilen.</p>
+        </aside>
+    </article>
+    <footer>Übe jeweils in einem Tab. Ein Wechsel zwischen Link und lokaler Datei, Browserprofil oder Gerät kann einen leeren Stand zeigen. Behalte die bisherige Kopie und deine Sicherung, bis du die Übernahme geprüft hast.</footer>
+</main>
+</body>
+</html>

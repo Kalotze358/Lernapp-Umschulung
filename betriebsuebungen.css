@@ -1,0 +1,115 @@
+/* Gemeinsame Übungsformulare und der Betriebsnachweis im fünften Kapitel */
+#betrieb-faelle { margin: 24px 0; }
+#betrieb-faelle > p { margin-bottom: 14px; }
+#betrieb-nachweis, .betrieb-test {
+    --betrieb-ok: #086754;
+    --betrieb-fehler: #963808;
+    margin: 18px 0;
+    padding: clamp(14px, 2.2vw, 22px);
+    border-radius: 14px;
+    background: var(--weich);
+    border: 1px solid var(--linie);
+}
+body.dark-mode .betrieb-test { --betrieb-ok: #89eccf; --betrieb-fehler: #ffcb9e; }
+#betrieb-nachweis summary { color: var(--akzent); font-weight: 650; padding: 5px 0; }
+#betrieb-nachweis p:last-child { margin-bottom: 0; }
+.betrieb-test { container-type: inline-size; }
+.betrieb-test h3 { margin: 0 0 15px; }
+.betrieb-test label { display: block; font-weight: 600; }
+.betrieb-test input, .betrieb-test select {
+    background: var(--flaeche);
+    color: var(--text);
+    font-size: 1rem;
+    padding: 9px;
+    min-width: 0;
+    min-height: 44px;
+    border-radius: 8px;
+    border: 1px solid var(--leise);
+    width: 100%;
+}
+.betrieb-test > select { max-width: 24rem; margin-top: 6px; }
+.betrieb-zeile {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(215px, 36%);
+    gap: 5px 18px;
+    align-items: center;
+    border-top: 1px solid var(--linie);
+    padding: 12px 0;
+}
+.betrieb-zeile label { font-weight: 500; }
+.betrieb-zeile small {
+    grid-column: 1/-1;
+    color: var(--betrieb-ok);
+    font-size: .92rem;
+    font-weight: 600;
+}
+.betrieb-zeile [aria-invalid="true"] { border-color: var(--betrieb-fehler); }
+.betrieb-zeile small span { display: block; color: var(--text); font-weight: 500; }
+.betrieb-test .weg-links { margin-top: 8px; }
+.betrieb-test .weg-links .betrieb-pruefen {
+    background: var(--akzent);
+    border-color: var(--akzent);
+    color: var(--flaeche);
+}
+.betrieb-test [role="status"] {
+    padding: 10px 14px;
+    border-left: 4px solid currentColor;
+    border-radius: 6px;
+    margin: 18px 0 0;
+    background: var(--flaeche);
+    color: var(--betrieb-ok);
+}
+.betrieb-zeile [aria-invalid="true"] + small, .betrieb-test [data-fehler="true"] { color: var(--betrieb-fehler); }
+.betrieb-zeile small:empty, .betrieb-test [role="status"]:empty { display: none; }
+.betrieb-zeiten {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+    text-align: center;
+    border: 1px solid var(--linie);
+    border-radius: 12px;
+    background: var(--flaeche);
+    overflow: hidden;
+}
+.betrieb-zeiten li { position: relative; padding: 14px 5px; font-size: .95rem; }
+.betrieb-zeiten strong {
+    display: block;
+    font-size: 1.4rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--akzent);
+}
+.betrieb-zeiten li:nth-child(2) { background: var(--aktiv); }
+.betrieb-zeiten li + li::before {
+    content: "→";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translate(-50%,-50%);
+    font-size: 1.4rem;
+    color: var(--akzent);
+}
+.betrieb-zert {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 10px 16px;
+    margin: 16px 0;
+    padding: 16px;
+    border-radius: 10px;
+    background: var(--flaeche);
+    border: 1px solid var(--linie);
+}
+.betrieb-zert dt { color: var(--leise); }
+.betrieb-zert dd { font-weight: 600; margin: 0; }
+.betrieb-zert dd:nth-child(-n+4) { font-family: Consolas, monospace; color: var(--akzent); }
+@container (max-width: 530px) {
+    .betrieb-zeile, .betrieb-zert { grid-template-columns: 1fr; }
+    .betrieb-zert { gap: 0; padding: 12px; }
+    .betrieb-zert dt:not(:first-child) { margin-top: 10px; }
+    .betrieb-zeiten { grid-template-columns: 1fr; }
+    .betrieb-zeiten li { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 10px 14px; }
+    .betrieb-zeiten strong { font-size: 1.13rem; }
+    .betrieb-zeiten li + li::before { content: "↓"; top: 0; left: 50%; font-size: 1rem; }
+    .betrieb-test .weg-links button { flex: 1 1 100%; }
+}

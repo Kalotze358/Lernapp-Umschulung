@@ -1,0 +1,52 @@
+/* Zahlen, Vergleiche und Zahlungsfolge in Kapitel 7 */
+.wirtschaft, #fall-arbeitswelt .betrieb-test {
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+.wirtschaft .wi-felder, #plan-verlauf {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 14px;
+    margin: 16px 0;
+}
+.wirtschaft .wi-felder label { display: grid; align-content: space-between; gap: 6px; }
+.wirtschaft > input { max-width: 24rem; margin-top: 6px; }
+.wirtschaft [aria-invalid="true"] { border-color: var(--betrieb-fehler); }
+.wirtschaft .weg-links { margin-top: 16px; }
+.wirtschaft .wi-ausgabe { margin-top: 18px; }
+.wirtschaft .wi-ausgabe > p:last-child { margin-bottom: 0; }
+#zins-angebote > div, #plan-verlauf li {
+    display: grid;
+    gap: 6px;
+    padding: 14px;
+    border-radius: 10px;
+    background: var(--flaeche);
+    border: 1px solid var(--linie);
+}
+#zins-angebote > div[data-vorteil="true"] { border-color: var(--betrieb-ok); }
+#zins-angebote strong, #plan-verlauf strong { color: var(--akzent); font-size: 1.24rem; }
+#zins-angebote span:last-child, #plan-verlauf span:nth-child(2) { color: var(--leise); font-size: .94rem; }
+#markt-felder, #plan-verlauf { grid-template-columns: repeat(3,minmax(0,1fr)); }
+#markt-verteilung > div { margin: 14px 0; }
+#markt-verteilung > div > span { font-size: .94rem; }
+.wi-balken { background: var(--linie); margin: 5px 0; border-radius: 5px; }
+.wi-balken span { display: block; height: 10px; border-radius: 5px; background: var(--akzent); }
+#plan-verlauf { list-style: none; padding: 0; gap: 8px; }
+#plan-verlauf li { grid-template-rows: 1fr auto auto auto; }
+#plan-verlauf li[data-fehler="true"] { border-color: currentColor; }
+#plan-verlauf li[data-fehler="true"] strong { color: inherit; }
+#plan-verlauf strong { margin-top: 8px; }
+#uebung-liquiditaet h4 { border-top: 1px solid var(--linie); padding-top: 18px; margin-bottom: 12px; }
+#wirtschaft-abschluss ol, #fall-arbeitswelt ul { padding-left: 1.4em; }
+#wirtschaft-abschluss li, #fall-arbeitswelt li { margin-bottom: 8px; }
+#fall-arbeitswelt a { color: var(--akzent); }
+@container (max-width: 610px) {
+    #markt-felder, #plan-verlauf { grid-template-columns: minmax(0,1fr); gap: 10px; }
+    #plan-verlauf li { gap: 2px; padding: 10px; }
+    #plan-verlauf strong { margin-top: 4px; }
+    #markt-felder label { grid-template-columns: 1fr minmax(105px,45%); align-items: center; }
+}
+@container (max-width: 480px) {
+    .wirtschaft .wi-felder { grid-template-columns: minmax(0,1fr); gap: 10px; }
+    #markt-felder label { grid-template-columns: 1fr; }
+}

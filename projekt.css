@@ -1,0 +1,128 @@
+/* Projektstruktur und Netzplan nutzen die vorhandenen Formular- und Themenfarben. */
+.projekt { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.projekt .weg-links { margin: 16px 0; }
+.projekt button { color: var(--akzent); background: var(--flaeche); border: 1px solid var(--linie); border-radius: 9px; }
+.projekt button:disabled { opacity: .55; cursor: default; }
+.projekt button:hover:enabled { border-color: var(--akzent); }
+.projekt .weg-links button[aria-pressed="true"] { background: var(--akzent); border-color: var(--akzent); color: var(--flaeche); }
+.projekt [aria-invalid="true"] { border-color: var(--betrieb-fehler); }
+.projekt .projekt-paar, #psp-editor fieldset, #np-felder, #np-zeiten {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+}
+.projekt .projekt-paar label, #psp-editor label, #np-felder label { display: grid; align-content: space-between; gap: 6px; }
+.projekt [role="status"] { scroll-margin-block: 16px; }
+.psp-wurzel {
+    padding: 10px 14px;
+    background: var(--aktiv);
+    color: var(--akzent);
+    width: fit-content;
+    border-radius: 10px;
+    margin: 20px auto 0;
+    font-weight: 650;
+    text-align: center;
+}
+#psp-baum {
+    display: grid;
+    position: relative;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 12px;
+    padding-top: 30px;
+}
+#psp-baum::before, #psp-baum::after, #psp-baum button::before {
+    content: "";
+    position: absolute;
+    height: 15px;
+    left: 50%;
+    top: 0;
+    background: var(--leise);
+    width: 1px;
+}
+#psp-baum::after { top: 15px; left: calc(100% / 6 - 4px); width: calc(200% / 3 + 8px); height: 1px; }
+#psp-baum button::before { top: -16px; }
+#psp-baum button { position: relative; display: flex; flex-direction: column; gap: 5px; align-items: flex-start; text-align: left; }
+#psp-baum button strong { flex: 1; color: var(--text); }
+#psp-baum button span:first-child { font-weight: 700; }
+#psp-baum button span:last-child, #psp-ausgabe span { font-size: .92rem; color: var(--leise); }
+#psp-baum button[aria-pressed="true"] { background: var(--aktiv); border-color: var(--akzent); box-shadow: inset 0 -3px var(--akzent); }
+#psp-editor fieldset { min-width: 0; padding: 14px; margin: 18px 0; border: 1px solid var(--linie); border-radius: 10px; }
+#psp-editor legend { color: var(--akzent); font-weight: 650; padding: 0 6px; }
+#psp-editor label:last-child { grid-column: 1/-1; }
+#modul-bereich #psp-editor textarea { margin: 0; field-sizing: content; min-height: 5rem; }
+#psp-hinweis { color: var(--betrieb-fehler); }
+#psp-hinweis:empty { display: none; }
+#psp-ausgabe > div { display: grid; gap: 4px; padding: 12px 0; border-bottom: 1px solid var(--linie); }
+#np-netz {
+    position: relative;
+    height: 216px;
+    margin: 14px 0;
+    background: var(--flaeche);
+    border: 1px solid var(--linie);
+    border-radius: 12px;
+}
+#np-netz svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; color: var(--leise); }
+#np-netz .np-hoch { display: none; }
+#np-netz button {
+    display: grid;
+    place-content: center;
+    position: absolute;
+    transform: translate(-50%,-50%);
+    left: var(--np-x);
+    top: var(--np-y);
+    width: calc(70% / var(--np-spalten));
+    height: 84px;
+    padding: 0;
+    background: var(--weich);
+    color: var(--text);
+    font-size: .93rem;
+    line-height: 1.35;
+}
+#np-netz button strong { font-size: 1.16rem; }
+#np-netz button span:last-child { font-size: .82rem; font-weight: 600; }
+#np-netz button[data-kritisch="true"] { background: var(--aktiv); color: var(--akzent); border-color: currentColor; }
+#np-netz button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--text); }
+#np-netz button:focus-visible { outline-offset: 5px; }
+#np-netz g[data-kritisch="true"] { color: var(--akzent); }
+#np-steuerung, #np-fazit, #np-wege > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px 14px;
+}
+#np-steuerung > div:first-child { display: grid; gap: 3px; }
+#np-vorgaenger, #np-zeiten span { font-size: .93rem; color: var(--leise); }
+.np-schritte { display: flex; align-items: center; gap: 6px; }
+.np-schritte button { width: 44px; height: 44px; font-size: 1.3rem; padding: 0; }
+#np-dauer { min-width: 4em; text-align: center; }
+#np-reset { padding: 8px 0; font-size: .96rem; border: 0; background: none; text-decoration: underline; text-underline-offset: .2em; }
+#np-fazit { margin: 14px 0; }
+#np-wege > div { padding: 12px 0; border-bottom: 1px solid var(--linie); }
+#np-wege [data-kritisch="true"] { color: var(--akzent); }
+#np-zeiten > div { display: grid; gap: 3px; padding: 12px; border: 1px solid var(--linie); background: var(--flaeche); border-radius: 10px; }
+#np-zeiten strong { color: var(--akzent); font-size: 1.05rem; }
+#np-rechenweg, #np-auftrag { margin: 20px 0 12px; }
+#np-felder input { max-width: 8rem; }
+#np-test .weg-links { margin-bottom: 0; }
+@container (max-width: 570px) {
+    #np-netz { height: calc(var(--np-spalten) * 112px); }
+    #np-netz .np-breit { display: none; }
+    #np-netz .np-hoch { display: block; }
+    #np-netz button { top: var(--np-x); left: var(--np-y); width: min(42%,145px); height: calc(70% / var(--np-spalten)); }
+    #psp-baum { grid-template-columns: 1fr; gap: 8px; padding: 12px 0 0 18px; }
+    .psp-wurzel { margin-left: 0; width: 100%; }
+    #psp-baum::before { left: 6px; height: 100%; }
+    #psp-baum::after { display: none; }
+    #psp-baum button::before { top: 50%; left: -13px; width: 12px; height: 1px; }
+    #psp-baum button { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 2px 8px; padding: 9px; }
+    #psp-baum button span:last-child { grid-column: 2; }
+    #psp-editor fieldset, .projekt .projekt-paar { grid-template-columns: minmax(0,1fr); }
+    #np-steuerung { gap: 10px; }
+}
+@container (max-width: 420px) {
+    #np-felder, #np-zeiten { grid-template-columns: minmax(0,1fr); gap: 8px; }
+    #np-felder label { grid-template-columns: 1fr 4rem; align-items: center; }
+    #np-zeiten > div { padding: 9px; }
+    #psp-editor fieldset { padding: 10px; }
+}

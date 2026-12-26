@@ -1,0 +1,180 @@
+/* Datenbankübungen nutzen die gemeinsamen Formularfarben und Containerbreiten. */
+.db-pfad, .db-modell, .db-filter {
+    display: grid;
+    gap: 12px;
+    margin: 18px 0;
+}
+.db-pfad {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 30px;
+    padding: 0;
+    list-style: none;
+}
+.db-pfad li, .db-modell > div {
+    border: 1px solid var(--linie);
+    border-radius: 10px;
+    background: var(--flaeche);
+}
+.db-pfad li {
+    position: relative;
+    text-align: center;
+    color: var(--leise);
+    padding: 10px;
+}
+.db-pfad strong { display: block; color: var(--akzent); font-size: 1.15rem; }
+.db-pfad li:last-child { background: var(--aktiv); }
+.db-pfad li + li::before {
+    content: "→";
+    position: absolute;
+    top: 50%;
+    left: -16px;
+    transform: translate(-50%,-50%);
+    color: var(--akzent);
+    font-size: 1.3rem;
+}
+.db-code {
+    padding: 14px;
+    border-radius: 10px;
+    font: 1rem/1.6 Consolas, monospace;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--text);
+    background: var(--flaeche);
+    border-left: 4px solid var(--akzent);
+}
+.db-code code { font: inherit; }
+.db-modell { grid-template-columns: 1fr auto 1fr; align-items: center; }
+.db-modell > span { font-weight: 650; color: var(--akzent); text-align: center; }
+.db-modell > div { overflow: hidden; }
+.db-modell strong, .db-modell code { display: flex; padding: 7px 12px; align-items: center; justify-content: space-between; }
+.db-modell strong { background: var(--aktiv); color: var(--akzent); }
+.db-modell code { border-top: 1px solid var(--linie); font-size: .96rem; }
+.db-modell b { padding: 1px 6px; border-radius: 5px; background: var(--weich); color: var(--akzent); }
+.db-tabelle {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--flaeche);
+    font: 1rem/1.5 Consolas, monospace;
+}
+.db-tabelle caption { text-align: left; color: var(--leise); margin-bottom: 6px; font-family: "Segoe UI", Arial, sans-serif; }
+.db-tabelle th, .db-tabelle td { text-align: left; padding: 7px 12px; border-bottom: 1px solid var(--linie); }
+.db-tabelle thead { color: var(--akzent); background: var(--aktiv); }
+.db-null { color: var(--leise); font-style: italic; }
+.db-filter { grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(225px,1.4fr); }
+.db-filter select { margin-top: 5px; }
+#sql-ergebnis { margin-top: 16px; }
+#sql-auswertung h4 { margin: 16px 0 8px; }
+#sql-entscheidungen > div {
+    display: grid;
+    grid-template-columns: 5rem minmax(0,1fr) auto;
+    align-items: center;
+    gap: 6px;
+    padding: 10px;
+    border-bottom: 1px solid var(--linie);
+}
+#sql-entscheidungen span { font: .95rem/1.5 Consolas, monospace; }
+#sql-entscheidungen b { color: var(--leise); }
+#sql-entscheidungen [data-treffer="true"] { background: var(--aktiv); border-radius: 8px; }
+#sql-entscheidungen [data-treffer="true"] b { color: var(--betrieb-ok); }
+#uebung-sqlfilter > p:last-child { margin: 14px 0 0; }
+@container (max-width: 555px) {
+    .db-pfad, .db-modell, .db-filter { grid-template-columns: minmax(0,1fr); }
+    .db-pfad { gap: 22px; }
+    .db-pfad li { display: flex; justify-content: space-between; align-items: center; }
+    .db-pfad li + li::before { content: "↓"; top: -12px; left: 50%; }
+    .db-tabelle { font-size: clamp(.78rem, 5.3cqi, 1rem); }
+    .db-tabelle th, .db-tabelle td { padding: 7px 3px; }
+    .db-code { font-size: .9rem; padding: 10px; }
+    #sql-entscheidungen > div { grid-template-columns: 1fr auto; }
+    #sql-entscheidungen span { grid-row: 2; grid-column: 1/-1; }
+}
+
+/* Inventarauswertungen in DB_03 und DB_04 */
+.db-auswahl, .db-raumliste, .db-schritte {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+    margin: 16px 0;
+}
+.db-auswahl select { margin-top: 6px; }
+.db-analyse h4 { margin: 20px 0 8px; }
+.db-analyse .weg-notiz { margin: 14px 0 0; }
+.db-analyse .db-code { font-size: .95rem; }
+.db-analyse .db-tabelle { font-family: inherit; font-variant-numeric: tabular-nums; }
+.db-analyse .db-tabelle td, .db-analyse .db-tabelle th { padding-block: 5px; }
+.db-raumliste { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; }
+.db-raumliste > div, .db-schritte > div {
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--linie);
+    background: var(--flaeche);
+}
+.db-raumliste strong, .db-schritte strong { color: var(--akzent); }
+.db-raumliste span, .db-schritte span { display: block; margin-top: 4px; font-size: .95rem; }
+.db-schritte { grid-template-columns: minmax(0,1fr); gap: 8px; }
+.db-schritte > div { display: flex; flex-wrap: wrap; gap: 0 10px; justify-content: space-between; }
+.db-schritte span { flex-basis: 100%; }
+.db-schritte [data-treffer="true"] { border-left: 4px solid var(--betrieb-ok); }
+.db-schritte [data-treffer="true"] b { color: var(--betrieb-ok); }
+.db-prognose { padding: 0; border: 0; margin: 16px 0 20px; min-width: 0; }
+.db-prognose legend { font-weight: 600; padding: 0; }
+.db-prognose button { background: var(--flaeche); }
+.db-prognose button::before { content: "✓ "; visibility: hidden; }
+.db-prognose button[aria-pressed="true"] {
+    border-color: var(--akzent);
+    background: var(--aktiv);
+    box-shadow: inset 0 -3px var(--akzent);
+}
+.db-prognose button[aria-pressed="true"]::before { visibility: visible; }
+@container (max-width: 650px) {
+    .db-raumliste { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .db-prognose .weg-links { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .db-prognose button:last-child { grid-column: 1/-1; }
+    .db-prognose .weg-links button { padding: 9px 3px; }
+}
+@container (max-width: 530px) {
+    .db-auswahl { grid-template-columns: minmax(0,1fr); }
+    .db-analyse .db-code { font-size: .86rem; }
+    .db-analyse .db-tabelle { font-size: clamp(.8rem,5.5cqi,1rem); }
+    .db-raumliste > div { padding: 8px; }
+}
+
+/* Transaktion und Handrechnung im Datenbankabschluss */
+.db-staende, .db-geraete {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 10px;
+    margin: 16px 0;
+}
+.db-staende > div, .db-geraete > div {
+    display: grid;
+    gap: 3px;
+    border-radius: 10px;
+    padding: 14px;
+    background: var(--flaeche);
+    border: 1px solid var(--linie);
+}
+.db-staende > div:first-child { background: var(--aktiv); }
+.db-staende strong { font-size: 1.25rem; color: var(--akzent); }
+.db-staende span, .db-geraete span { color: var(--leise); font-size: .94rem; }
+#umzug-verlauf { margin-top: 12px; }
+#uebung-umzug .weg-links button:disabled { background: var(--weich); color: var(--leise); border-color: var(--linie); opacity: .7; cursor: default; }
+.db-geraete { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
+.db-geraete > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px; padding: 8px 10px; }
+#bilanz-werte input { margin-top: 5px; }
+#bilanz-werte [aria-invalid="true"] { border-color: var(--betrieb-fehler); }
+#bilanz-ausgabe { margin-top: 16px; }
+#bilanz-ausgabe [data-fehler="true"] { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+#ddl-ergebnis:empty { display: none; }
+#ddl-ergebnis [data-treffer="false"] { border-left: 4px solid var(--betrieb-fehler); }
+#db-abschluss ol { padding-left: 1.4em; }
+#db-abschluss li { margin-bottom: 8px; }
+#db-abschluss { container-type: inline-size; }
+@container (max-width: 555px) {
+    .db-geraete { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .db-geraete > div { display: grid; gap: 1px; }
+    .db-staende { grid-template-columns: minmax(0,1fr); gap: 6px; }
+    .db-staende > div { padding: 10px; }
+    .db-staende strong { font-size: 1.08rem; }
+    #bilanz-ausgabe .db-tabelle { font-size: .84rem; }
+}

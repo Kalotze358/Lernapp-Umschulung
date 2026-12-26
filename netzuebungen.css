@@ -1,0 +1,134 @@
+/* Aufgaben in Kapitel 3 */
+#netz-abschluss, .netz-uebung {
+    --weg-farbe: #067361;
+    --fehler: #9c3d12;
+    margin: 18px 0;
+    padding: clamp(14px, 2.2vw, 22px);
+    background: var(--weich);
+    border: 1px solid var(--linie);
+    border-radius: 14px;
+}
+body.dark-mode .netz-uebung { --weg-farbe: #88e8ce; --fehler: #ffc595; }
+#netz-abschluss summary { font-weight: 650; color: var(--akzent); }
+#netz-protokoll {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 12px;
+    resize: vertical;
+    font: inherit;
+    border: 1px solid var(--leise);
+    border-radius: 9px;
+    background: var(--flaeche);
+    color: var(--text);
+}
+#netz-abschluss p:last-child, .netz-uebung p:last-child { margin-bottom: 0; }
+#netz-abschluss > summary, #netz-abschluss details summary { min-height: 32px; }
+#modul-bereich .weg-links:has(#modul-praxis-sprung) { gap: 0 22px; }
+.netz-uebung h3 { margin: 0 0 14px; }
+.netz-uebung input, .netz-uebung select {
+    display: block;
+    color: var(--text);
+    background: var(--flaeche);
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    font-size: 1rem;
+    padding: 9px;
+    border: 1px solid var(--leise);
+    border-radius: 8px;
+}
+.netz-uebung [aria-invalid="true"] { border-color: var(--fehler); }
+.netz-uebung .weg-links .netz-pruefen {
+    background: var(--akzent);
+    border-color: var(--akzent);
+    color: var(--flaeche);
+}
+.netz-uebung [role="status"]:empty { display: none; }
+.netz-uebung [role="status"] { font-size: .96rem; }
+#uebung-paketweg [aria-pressed="true"] {
+    background: var(--aktiv);
+    border-color: var(--akzent);
+    box-shadow: inset 0 -3px var(--akzent);
+}
+#uebung-paketweg svg { display: block; width: min(100%, 496px); margin: 20px auto 8px; }
+.netz-zone { fill: var(--flaeche); stroke: var(--linie); }
+.netz-kabel { fill: none; stroke: var(--leise); stroke-width: 2; stroke-linejoin: round; }
+.netz-aktiv { stroke: var(--weg-farbe); stroke-width: 4; }
+.netz-pfeil { fill: var(--weg-farbe); }
+#uebung-paketweg[data-empfaenger="B"] .weg-c,
+#uebung-paketweg[data-empfaenger="C"] .weg-b { display: none; }
+.netz-knoten { fill: var(--weich); stroke: var(--leise); stroke-width: 1.5; }
+.netz-switch, .pc-a,
+#uebung-paketweg[data-empfaenger="B"] .pc-b,
+#uebung-paketweg[data-empfaenger="C"] :is(.weg-router,.pc-c) {
+    fill: var(--aktiv);
+    stroke: var(--weg-farbe);
+    stroke-width: 3;
+}
+.netz-text { fill: var(--text); font-size: 17px; font-weight: 650; }
+#paket-erklaerung, #wlan-feedback {
+    padding: 10px 14px;
+    background: var(--flaeche);
+    border-left: 3px solid var(--weg-farbe);
+    border-radius: 6px;
+}
+#ipv6-block { max-width: 22rem; margin-top: 6px; }
+.netz-felder {
+    display: grid;
+    grid-template-columns: minmax(0, .66fr) repeat(2, minmax(0, 1fr));
+    align-items: end;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+.netz-felder label { min-width: 0; font-weight: 600; }
+.netz-felder input { margin-top: 6px; }
+#ipv6-feedback p { color: var(--weg-farbe); margin: 10px 0; }
+#ipv6-feedback p:empty { display: none; }
+#ipv6-feedback p[data-fehler="true"], #wlan-wege [data-fehler="true"], #wlan-wege span {
+    color: var(--fehler);
+    font-weight: 600;
+}
+#ipv6-loesung { margin-top: 8px; }
+#uebung-wlan table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 18px;
+    font-size: .96rem;
+}
+#uebung-wlan th, #uebung-wlan td {
+    border-bottom: 1px solid var(--linie);
+    text-align: left;
+    padding: 10px 8px;
+}
+#uebung-wlan thead th { color: var(--leise); }
+#wlan-wege th { font-weight: 500; width: 43%; }
+#wlan-wege td:nth-child(2) { width: 8.5rem; }
+#wlan-wege span { display: block; font-size: .88rem; }
+@media (max-width: 1080px) {
+    .netz-felder { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+    #uebung-paketweg .weg-links button { flex: 1 1 100%; }
+    #uebung-wlan table, #uebung-wlan tbody { display: block; }
+    #uebung-wlan thead { position: absolute; clip-path: inset(50%); height: 1px; overflow: hidden; }
+    #wlan-wege tr {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+        gap: 8px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--linie);
+    }
+    #uebung-wlan #wlan-wege th, #uebung-wlan #wlan-wege td {
+        padding: 0;
+        width: auto;
+        border: 0;
+        min-width: 0;
+    }
+    #wlan-wege th { grid-column: 1/-1; }
+    #wlan-wege td::before { display: block; color: var(--leise); font-size: .83rem; margin-bottom: 4px; }
+    #wlan-wege td:nth-child(2)::before { content: "Soll"; }
+    #wlan-wege td:nth-child(3)::before { content: "Ist"; }
+    #wlan-wege select { padding: 6px 3px; font-size: .94rem; }
+}

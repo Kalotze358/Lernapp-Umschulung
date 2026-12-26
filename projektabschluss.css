@@ -1,0 +1,95 @@
+/* Antrag, Gesprächsnotizen und kurze Redeübung im Projektkapitel */
+#fall-projekt ol { padding-left: 1.4em; }
+#fall-projekt li { margin-bottom: 8px; }
+#uebung-antrag h4, #uebung-vortrag h4 { margin: 20px 0 10px; }
+#antrag-navigation { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px; }
+#antrag-navigation button { padding: 10px 6px; }
+#modul-bereich :is(#uebung-antrag,#uebung-vortrag) textarea {
+    min-height: 5rem;
+    margin: 6px 0 14px;
+    field-sizing: content;
+}
+#uebung-antrag :is(label,input,select,textarea), #uebung-vortrag label { scroll-margin-block: 1rem; }
+#antrag-kosten, #zeit-felder { margin: 16px 0; }
+#antrag-kosten > div {
+    display: grid;
+    gap: 5px;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid var(--linie);
+    background: var(--flaeche);
+}
+#antrag-kosten strong { font-size: 1.35rem; color: var(--akzent); }
+#antrag-kosten span { font-size: .94rem; }
+#antrag-kosten span:last-child:not([data-fehler="true"]) { color: var(--betrieb-ok); }
+#auswahl-felder, #vortrag-frage { margin-top: 16px; }
+#zeit-balken {
+    display: flex;
+    height: 14px;
+    background: var(--linie);
+    border-radius: 7px;
+    overflow: hidden;
+}
+#zeit-legende { display: flex; flex-wrap: wrap; gap: 5px 18px; font-size: .94rem; }
+#zeit-legende:not(:empty) { margin-top: 8px; }
+#zeit-legende span::before { content: ""; display: inline-block; width: .75em; height: .75em; border-radius: 2px; margin-right: .4em; }
+#zeit-balken span, #zeit-legende span::before { background: var(--akzent); }
+#zeit-balken span:last-child, #zeit-legende span:last-child::before { background: var(--betrieb-ok); }
+#antrag-bilanz { margin-top: 10px; }
+#antrag-bilanz:focus { outline: 2px solid currentColor; outline-offset: 3px; }
+#antrag-status { margin-bottom: 12px; }
+#antrag-weiter { font-weight: 600; }
+.projekt-bericht { overflow-wrap: anywhere; }
+.projekt-bericht > div {
+    display: grid;
+    grid-template-columns: minmax(0, 30%) minmax(0,1fr);
+    gap: 10px;
+    border-top: 1px solid var(--linie);
+    padding: 9px 0;
+    white-space: pre-line;
+}
+.projekt-bericht b { color: var(--leise); font-size: .94rem; }
+.vortrag-uhr {
+    display: grid;
+    grid-template-columns: auto minmax(0,1fr);
+    align-items: center;
+    gap: 10px 20px;
+    padding: 15px 20px;
+    border-radius: 12px;
+    background: var(--aktiv);
+    color: var(--akzent);
+}
+#vortrag-zeit { font-size: 2rem; font-weight: 700; line-height: 1.2; }
+#vortrag-balken { display: block; width: 100%; height: 9px; margin-top: 6px; accent-color: var(--akzent); }
+#vortrag-start:disabled { opacity: .6; }
+#vortrag-check { border: 1px solid var(--linie); border-radius: 10px; margin: 16px 0; padding: 12px; min-width: 0; }
+#vortrag-check legend { font-weight: 650; color: var(--akzent); padding: 0 4px; }
+#vortrag-check label {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-weight: 400;
+    min-height: 44px;
+    padding: 6px 0;
+    cursor: pointer;
+}
+#vortrag-check input {
+    flex: none;
+    width: 20px;
+    min-height: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--akzent);
+}
+@container (max-width: 575px) {
+    #antrag-navigation { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .projekt-bericht > div { grid-template-columns: 1fr; gap: 3px; }
+    #antrag-kosten > div { gap: 3px; }
+}
+@container (max-width: 395px) {
+    .vortrag-uhr { grid-template-columns: 1fr; padding: 14px; }
+    #antrag-navigation button { font-size: .9rem; }
+}
+@media (max-width: 700px) {
+    #fall-entwurf > div { grid-template-columns: 1fr; gap: 3px; }
+}

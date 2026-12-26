@@ -1,0 +1,194 @@
+/* Lokale Aufgaben in Kapitel 4 und Geräteinventar im Lernpfad */
+#service-abschluss, .service-uebung {
+    margin: 18px 0;
+    padding: clamp(14px, 2.2vw, 22px);
+    border-radius: 14px;
+    background: var(--weich);
+    border: 1px solid var(--linie);
+}
+.service-uebung, #fall-inventar, #dienst-messung {
+    --richtig: #066855;
+    --falsch: #973b10;
+    container-type: inline-size;
+    overflow-wrap: anywhere;
+}
+body.dark-mode :is(.service-uebung,#fall-inventar,#dienst-messung) {
+    --richtig: #88e8ce;
+    --falsch: #ffc595;
+}
+#service-abschluss summary { font-weight: 650; color: var(--akzent); padding: 5px 0; }
+#service-abschluss p:last-child, .service-uebung p:last-child { margin-bottom: 0; }
+.service-uebung h3 { margin: 0 0 16px; }
+.service-uebung h4 { margin: 20px 0 10px; }
+.service-uebung select, #inventar-fall, .dienst-werte :is(input,select) {
+    display: block;
+    min-height: 44px;
+    min-width: 0;
+    padding: 8px;
+    font-size: 1rem;
+    color: var(--text);
+    background: var(--flaeche);
+    border: 1px solid var(--leise);
+    border-radius: 8px;
+}
+.service-uebung label, #fall-inventar label { display: block; font-weight: 600; margin-bottom: 6px; }
+.service-uebung .weg-links { margin: 14px 0 0; }
+.weg-links .service-pruefen, #inventar-start {
+    background: var(--akzent);
+    border-color: var(--akzent);
+    color: var(--flaeche);
+}
+.service-uebung button:disabled { opacity: .7; cursor: default; }
+.service-uebung > [role="status"], #inventar-bericht {
+    padding: 12px 14px;
+    background: var(--flaeche);
+    border-radius: 6px;
+    border-left: 4px solid currentColor;
+    color: var(--richtig);
+    margin-top: 16px;
+}
+.service-uebung [role="status"]:empty, #inventar-bericht:empty, #wechsel-reihen p:empty { display: none; }
+.service-uebung select[aria-invalid="true"] { border-color: var(--falsch); }
+.service-uebung [data-fehler="true"], .service-uebung > [role="status"][data-fehler="true"] { color: var(--falsch); }
+.service-code {
+    padding: 14px 18px;
+    font: .94rem/1.65 Consolas, monospace;
+    white-space: pre-wrap;
+    background: #123553;
+    color: #e9f4ff;
+    border-radius: 10px;
+}
+pre.service-code { white-space: pre; overflow-x: auto; }
+.service-daten { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.service-daten code { white-space: pre-wrap; padding: 6px 10px; border-radius: 6px; background: var(--aktiv); }
+#inventar-bericht { background: var(--weich); }
+#inventar-bericht ul { color: var(--text); margin: 8px 0 2px; padding-left: 20px; }
+.dienst-werte { display: grid; grid-template-columns: 2fr 2fr 1.25fr; align-items: end; gap: 12px; }
+.dienst-werte :is(input,select) { width: 100%; margin-top: 6px; }
+.dienst-werte [aria-invalid="true"] { border-color: var(--falsch); }
+#dienst-messung [role="status"] p { color: var(--richtig); margin: 8px 0; }
+#dienst-messung [role="status"] p:empty { display: none; }
+#dienst-messung [role="status"] p[data-fehler="true"] { color: var(--falsch); font-weight: 600; }
+#dienst-messung { margin-bottom: 18px; }
+.grenz-code { display: flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; }
+#grenz-zeichen { font: bold 1.05rem Consolas, monospace; color: #103955; background: #91efd4; }
+#grenz-zeichen:focus-visible { outline-color: #fff; }
+.code-einzug { width: 100%; padding-left: 2em; }
+.service-tabelle table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+    margin-top: 10px;
+}
+.service-tabelle th, .service-tabelle td {
+    border-bottom: 1px solid var(--linie);
+    padding: 7px 8px;
+    text-align: left;
+}
+.service-tabelle tbody th { font-weight: 500; width: 42%; }
+.service-tabelle td:last-child { font-weight: 650; color: var(--richtig); }
+.service-tabelle td[data-fehler="true"] { color: var(--falsch); }
+.uml-diagramm { display: grid; grid-template-columns: minmax(0,1fr) 212px minmax(0,1fr); align-items: center; }
+.uml-klasse {
+    display: grid;
+    border: 2px solid var(--akzent);
+    background: var(--flaeche);
+    border-radius: 4px;
+    min-width: 0;
+}
+.uml-klasse strong { text-align: center; background: var(--aktiv); padding: 8px; }
+.uml-klasse code {
+    padding: 10px;
+    font: .94rem/1.65 Consolas, monospace;
+    border-top: 1px solid var(--akzent);
+}
+.uml-linie {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(var(--akzent),var(--akzent)) center / 100% 2px no-repeat;
+}
+.uml-linie select { padding: 5px; font-size: .94rem; }
+.uml-objekte { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }
+.uml-objekte > div, #wechsel-reihen > div {
+    border: 1px solid var(--linie);
+    border-radius: 10px;
+    background: var(--flaeche);
+    padding: 14px;
+    min-width: 0;
+}
+.uml-objekte p { display: flex; flex-wrap: wrap; gap: 5px; justify-content: space-between; margin: 8px 0 0; }
+.uml-objekte span { padding: 2px 8px; border-radius: 6px; background: var(--aktiv); font-size: .88rem; }
+.uml-objekte:has(+ .weg-links button:disabled) #uml-status { color: var(--richtig); background: var(--weich); }
+.prozess-plan { max-width: 640px; margin: 0 auto; text-align: center; }
+.prozess-kunde, .prozess-pool { border: 1px solid var(--leise); background: var(--flaeche); }
+.prozess-kunde, .prozess-pool > strong {
+    display: block;
+    background: var(--aktiv);
+    font-weight: 650;
+    padding: 7px;
+}
+.prozess-lane { padding: 10px; }
+.prozess-lane > strong { display: block; text-align: left; color: var(--leise); font-size: .9rem; margin-bottom: 8px; }
+.prozess-aufgabe {
+    display: inline-block;
+    border-radius: 10px;
+    padding: 7px 14px;
+    border: 1.5px solid var(--akzent);
+    font-weight: 600;
+}
+.prozess-fluss {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px 12px;
+    position: relative;
+    padding: 10px 12px 10px 40px;
+}
+.prozess-fluss label { margin: 0; font-size: .92rem; }
+.prozess-fluss::before, .prozess-fluss::after { content: ""; position: absolute; left: 18px; }
+.prozess-fluss::before { top: 0; height: 100%; border-left: 2px dotted var(--leise); }
+.prozess-fluss[data-fluss="nachricht"]::before { border-left: 2px dashed var(--akzent); }
+.prozess-fluss[data-fluss="sequenz"]::before { border-left: 2px solid var(--akzent); }
+.prozess-fluss[data-fluss="sequenz"]::after {
+    bottom: 0;
+    margin-left: -5px;
+    border: 6px solid transparent;
+    border-bottom: 0;
+    border-top: 10px solid var(--akzent);
+}
+.prozess-fluss[data-fluss="nachricht"]::after {
+    bottom: 1px;
+    width: 9px;
+    height: 9px;
+    margin-left: -4px;
+    border: solid var(--akzent);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+.prozess-uebergabe { background: var(--weich); border-block: 1px solid var(--linie); }
+.prozess-zweig { padding: 10px; font-size: .94rem; color: var(--leise); }
+#wechsel-reihen { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+#wechsel-reihen p { margin: 5px 0; font-variant-numeric: tabular-nums; }
+#wechsel-reihen small { font-size: .88rem; color: var(--leise); }
+#wechsel-reihen select { width: 100%; margin-top: 10px; font-size: .94rem; }
+#wechsel-reihen p:last-child { font-size: .94rem; color: var(--richtig); }
+#wechsel-reihen p[data-fehler="true"] { color: var(--falsch); }
+@container (max-width: 730px) {
+    #wechsel-reihen, .dienst-werte { grid-template-columns: 1fr; }
+    .uml-diagramm { grid-template-columns: 1fr; justify-items: center; }
+    .uml-klasse { width: min(100%, 340px); }
+    .uml-linie { flex-direction: column; gap: 25px; background-size: 2px 100%; }
+}
+@container (max-width: 440px) {
+    pre.service-code { padding: 10px; font-size: clamp(.74rem, 3.75cqi, .92rem); }
+    .uml-objekte { grid-template-columns: 1fr; }
+    .service-tabelle th, .service-tabelle td { font-size: .88rem; padding: 7px 3px; }
+    .service-tabelle tbody th { width: 32%; }
+    .grenz-code { padding: 10px; gap: 4px 6px; font-size: .86rem; }
+    .prozess-fluss { padding-right: 4px; padding-left: 22px; }
+    .prozess-fluss::before, .prozess-fluss::after { left: 8px; }
+    .prozess-fluss select { font-size: .91rem; padding: 5px; }
+    .service-uebung .weg-links button { flex: 1 1 100%; }
+}
